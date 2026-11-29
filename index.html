@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Notre contrat · écran commun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .page { max-width: 1200px; margin: 0 auto; padding: 26px 40px 80px; }
+  .entete { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid var(--bord); margin-bottom: 34px; }
+  .marque { display: flex; align-items: baseline; gap: 14px; }
+  .marque h1 { font-size: 28px; }
+  .marque span { color: var(--doux); font-size: 15px; }
+  .nav { display: flex; gap: 6px; }
+  .nav button, .nav a { min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 0; background: none; cursor: pointer; color: var(--doux); font-weight: 500; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; }
+  .nav button:hover, .nav a:hover { background: #f3ede7; color: var(--encre); }
+  .nav .actif { background: var(--blanc); color: var(--accent); box-shadow: inset 0 0 0 1px var(--bord); }
+
+  .titre-vue { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+  .titre-vue h2 { font-size: 34px; margin-top: 6px; }
+  .titre-vue p { color: var(--doux); margin-top: 8px; max-width: 680px; }
+
+  /* Accueil */
+  .telephones { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px; }
+  .tel-carte { display: flex; gap: 22px; align-items: center; padding: 20px 22px; }
+  .qr { flex: 0 0 132px; width: 132px; height: 132px; padding: 8px; background: #fff; border: 1px solid var(--bord); border-radius: 12px; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .qr.connecte { opacity: .35; }
+  .tel-carte h3 { font-size: 22px; margin-bottom: 6px; }
+  .tel-carte .doux { font-size: 14.5px; margin-bottom: 12px; }
+  .tel-carte .lien { font-size: 13px; color: var(--doux); margin-top: 10px; display: inline-block; }
+  .grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .theme { padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 10px; min-height: 212px; }
+  .theme h3 { font-size: 19px; flex: 1; }
+  .theme .etat { font-size: 13.5px; color: var(--doux); min-height: 42px; }
+  .theme.fait { border-color: #b9d5c5; }
+  .theme .btn { width: 100%; }
+  .bas { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 34px; }
+  .bandeau { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 22px; margin-bottom: 26px; background: var(--vert-fond); border-color: #b9d5c5; }
+  .bandeau p { color: var(--vert); font-weight: 500; }
+
+  /* Thème — idées */
+  .statuts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 8px 0 30px; }
+  .statut { padding: 26px 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .statut h3 { font-size: 24px; }
+  .statut .petit { margin-top: 4px; }
+  .reveler { text-align: center; padding: 34px 26px; }
+  .reveler p { color: var(--doux); margin: 0 auto 18px; max-width: 520px; }
+  .reveler .btn { min-width: 280px; min-height: 54px; font-size: 16.5px; }
+
+  /* Mise en commun */
+  .commun { display: grid; grid-template-columns: 1fr 1.45fr 1fr; gap: 22px; align-items: start; }
+  .col h3 { font-size: 19px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .col-idees { display: grid; gap: 10px; }
+  .idee { padding: 14px 14px 12px; display: grid; gap: 10px; font-size: 14.5px; }
+  .idee .actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .idee .btn { min-height: 40px; padding: 6px 12px; font-size: 13.5px; }
+  .col-centre { background: #f6f0ea; border: 1px solid var(--bord); border-radius: 16px; padding: 18px; }
+  .regles { display: grid; gap: 12px; }
+  .regle { padding: 16px 16px 12px; display: grid; gap: 12px; }
+  .regle.acceptee { border-color: #9fc6b0; background: #f7fbf9; }
+  .regle .texte { font-size: 15.5px; }
+  .regle .ligne { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .regle .ligne .esp { flex: 1; }
+  .accord { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--bord); background: var(--blanc); cursor: pointer; font-size: 14px; font-weight: 500; color: var(--doux); }
+  .accord .case { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid #c9bdb2; display: grid; place-items: center; font-size: 12px; color: #fff; }
+  .accord.on { border-color: var(--vert); color: var(--vert); background: var(--vert-fond); }
+  .accord.on .case { background: var(--vert); border-color: var(--vert); }
+  .regle .btn-lien { min-height: 40px; padding: 6px 6px; font-size: 13.5px; }
+  .ajout { display: grid; gap: 10px; margin-top: 14px; }
+  .vide { border: 1.5px dashed #d8ccc1; border-radius: 14px; padding: 18px; color: var(--doux); font-size: 14.5px; text-align: center; }
+  .compte { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--doux); }
+
+  /* Validation */
+  .recap { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .article { padding: 20px 22px; }
+  .article h3 { font-size: 19px; margin: 4px 0 12px; }
+  .article ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .article li { display: flex; gap: 12px; font-size: 15px; }
+  .article li b { color: var(--accent); font-weight: 600; min-width: 30px; }
+  .article .rien { color: var(--doux); font-style: italic; font-size: 14.5px; }
+  .article .attente { margin-top: 10px; font-size: 13px; color: var(--accent); }
+  .signer { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+  .signer .carte { padding: 22px; text-align: center; display: grid; gap: 8px; justify-items: center; }
+  .signer .btn { min-width: 260px; min-height: 56px; font-size: 17px; }
+  .succes { text-align: center; padding: 44px 30px; }
+  .succes .icone { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 16px; font-size: 30px; background: var(--vert-fond); color: var(--vert); }
+  .succes h2 { font-size: 32px; margin-bottom: 8px; }
+  .succes p { color: var(--doux); margin-bottom: 22px; }
+  .succes .boutons { display: flex; gap: 12px; justify-content: center; }
+  .versions { margin-top: 26px; padding: 8px 22px; }
+  .versions div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--bord); font-size: 14.5px; }
+  .versions div:last-child { border-bottom: 0; }
+  .pied { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--bord); display: flex; justify-content: space-between; align-items: center; color: var(--doux); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="entete">
+    <div class="marque"><h1>Notre contrat</h1><span id="couple"></span></div>
+    <nav class="nav" id="nav" aria-label="Navigation"></nav>
+  </header>
+  <main id="app" aria-live="polite"><p class="doux">Connexion…</p></main>
+  <footer class="pied"><span>Mise à jour automatique toutes les 2 secondes</span><button class="btn-lien" id="raz">Remettre à zéro (test)</button></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.CONTRAT, esc = NC.esc, app = document.getElementById('app'), nav = document.getElementById('nav');
+  var NOMS = C.personnes, PERS = ['remi', 'celia'];
+  var S = null, U = { edition: {}, nouvelle: '', occupe: false }, qrCache = {};
+  document.getElementById('couple').textContent = C.couple;
+
+  if (!NC.init('nc_ordi')) {
+    app.innerHTML = '<div class="carte succes"><h2>Lien secret manquant</h2><p>Ouvre l’écran commun avec ton lien personnel (celui qui finit par #k=…).</p></div>';
+    return;
+  }
+
+  /* ---------- outils ---------- */
+  function T(id) { return (S && S.themes[id]) || null; }
+  function acceptees(id) { var t = T(id); return t ? t.regles.filter(function (r) { return r.ok.remi && r.ok.celia; }) : []; }
+  function totalAcceptees() { return C.themes.reduce(function (a, t) { return a + acceptees(t.id).length; }, 0); }
+  function derniere() { return S && S.versions.length ? S.versions[S.versions.length - 1] : null; }
+  function lienTel(p) { return new URL('tel.html', location.href).href.split('#')[0] + '#k=' + S.liens[p]; }
+  function qr(p) {
+    var url = lienTel(p);
+    if (qrCache[url]) return qrCache[url];
+    if (!window.qrcode) return '';
+    var q = qrcode(0, 'M'); q.addData(url); q.make();
+    return (qrCache[url] = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }));
+  }
+  function pastille(id, p) {
+    var t = T(id), st = t ? t.statut[p] : 'vide', co = S.presence[p].connecte;
+    if (st === 'envoye') return '<span class="pastille ok">✓ envoyé</span>';
+    if (st === 'ecrit') return '<span class="pastille encours"><span class="point"></span>en train d’écrire…</span>';
+    return '<span class="pastille">' + (co ? 'pas encore commencé' : 'téléphone non connecté') + '</span>';
+  }
+  function pluriel(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
+  function nAcc(n) { return n + (n > 1 ? ' règles acceptées' : ' règle acceptée'); }
+
+  /* ---------- actions ---------- */
+  function act(action, p, optimiste) {
+    if (optimiste) { optimiste(); rendu(); }
+    return NC.envoyer(action, p).then(function (r) {
+      if (!r.ok) { NC.toast(NC.messageErreur(r.erreur)); return r; }
+      if (r._frais) appliquer(r);
+      return r;
+    }, function () { NC.toast('Pas de connexion : l’action n’est pas passée, réessaie.'); });
+  }
+  function appliquer(st) {
+    if (!st || !st.ok) { if (st && st.erreur === 'jeton') app.innerHTML = '<div class="carte succes"><h2>Lien non valide</h2><p>Ce lien secret n’est pas reconnu.</p></div>'; return; }
+    S = st; rendu();
+  }
+
+  /* ---------- vues ---------- */
+  function rendu() {
+    if (!S) return;
+    var e = S.session.etape;
+    nav.innerHTML =
+      '<button data-a="accueil" class="' + (e === 'accueil' || e === 'idees' || e === 'commun' ? 'actif' : '') + '">Thèmes</button>' +
+      '<button data-a="validation" class="' + (e === 'validation' || e === 'contrat' ? 'actif' : '') + '">Validation</button>' +
+      '<a href="contrat.html" target="_blank" rel="noopener">Le contrat ↗</a>';
+    var h;
+    var info = S.session.theme ? NC.theme(S.session.theme) : null;
+    if (e === 'idees' && info) h = vueIdees(info);
+    else if (e === 'commun' && info) h = vueCommun(info);
+    else if (e === 'validation') h = vueValidation();
+    else if (e === 'contrat' && derniere()) h = vueContrat();
+    else h = vueAccueil();
+    NC.rendre(app, h);
+    remplir(document.getElementById('nouvelle-regle'), U.nouvelle);
+    Array.prototype.forEach.call(app.querySelectorAll('[data-ed]'), function (z) { remplir(z, U.edition[z.getAttribute('data-ed')]); });
+  }
+  function remplir(el, v) { if (el && document.activeElement !== el && v !== undefined && el.value !== v) el.value = v; }
+
+  function vueAccueil() {
+    var v = derniere(), h = '';
+    if (v) h += '<div class="carte bandeau"><p>✓ Contrat en vigueur : version ' + v.n + ', validée le ' + NC.date(v.date) + '. Chaque nouvelle validation crée une version suivante.</p><a class="btn btn-vert" href="contrat.html" target="_blank" rel="noopener">Ouvrir le contrat</a></div>';
+    h += '<div class="titre-vue"><div><p class="surtitre">Écran commun</p><h2>On écrit nos règles, thème par thème</h2>' +
+      '<p>Chacun scanne son QR code pour ouvrir son espace sur son téléphone. Ensuite, lancez un thème : il s’affiche tout seul sur vos deux téléphones.</p></div></div>';
+    h += '<div class="telephones">' + PERS.map(function (p) {
+      var co = S.presence[p].connecte;
+      return '<div class="carte tel-carte"><div class="qr' + (co ? ' connecte' : '') + '" aria-label="QR code de ' + NOMS[p] + '">' + qr(p) + '</div><div>' +
+        '<h3>' + NOMS[p] + '</h3><p class="doux">' + (co ? 'Ton espace est ouvert sur ton téléphone.' : 'Scanne ce QR code avec l’appareil photo de ton téléphone.') + '</p>' +
+        (co ? '<span class="pastille ok">✓ téléphone connecté</span>' : '<span class="pastille"><span class="point"></span>en attente</span>') +
+        '<br><a class="lien" href="' + esc(lienTel(p)) + '" target="_blank" rel="noopener">Ouvrir le lien ici</a></div></div>';
+    }).join('') + '</div>';
+    h += '<div class="grille">' + C.themes.map(function (t, i) {
+      var x = T(t.id), acc = acceptees(t.id).length, etat, btn = 'Lancer ce thème', cls = '';
+      if (!x) etat = 'Pas encore commencé';
+      else if (x.revele) {
+        var att = x.regles.length - acc;
+        etat = '<span class="pastille' + (acc ? ' ok' : '') + '">' + (acc ? '✓ ' : '') + nAcc(acc) + '</span>' + (att ? '<br>' + att + ' en discussion' : '');
+        btn = 'Reprendre la mise en commun'; if (acc) cls = ' fait';
+      } else {
+        etat = 'Rémi : ' + libelle(x.statut.remi) + '<br>Célia : ' + libelle(x.statut.celia); btn = 'Reprendre ce thème';
+      }
+      return '<div class="carte theme' + cls + '"><p class="surtitre">Article ' + (i + 1) + '</p><h3>' + esc(t.titre) + '</h3><p class="etat">' + etat + '</p>' +
+        '<button class="btn' + (x ? ' btn-clair' : '') + '" data-a="lancer" data-t="' + t.id + '">' + btn + '</button></div>';
+    }).join('') + '</div>';
+    var n = totalAcceptees();
+    h += '<div class="bas"><p class="doux">' + (n ? nAcc(n) + ' au total.' : 'Aucune règle acceptée pour l’instant.') + '</p>' +
+      '<button class="btn" data-a="validation"' + (n ? '' : ' disabled') + '>Passer à la validation →</button></div>';
+    return h;
+  }
+  function libelle(st) { return st === 'envoye' ? '✓ envoyé' : st === 'ecrit' ? 'en train d’écrire…' : 'pas commencé'; }
+
+  function enTete(info, texte) {
+    return '<div class="titre-vue"><div><button class="btn-lien" data-a="accueil" style="padding-left:0">← Tous les thèmes</button>' +
+      '<p class="surtitre" style="margin-top:6px">Article ' + info.n + ' sur ' + C.themes.length + '</p><h2>' + esc(info.t.titre) + '</h2>' +
+      (texte ? '<p>' + texte + '</p>' : '') + '</div></div>';
+  }
+
+  function vueIdees(info) {
+    var x = T(info.t.id), pret = x && x.statut.remi === 'envoye' && x.statut.celia === 'envoye';
+    var h = enTete(info, 'Sur vos téléphones : touchez des propositions, ajoutez vos idées, puis « Valider et envoyer ». Les idées restent cachées jusqu’à la révélation.');
+    h += '<div class="statuts">' + PERS.map(function (p) {
+      var nb = x ? x.nb[p] : 0, st = x ? x.statut[p] : 'vide';
+      return '<div class="carte statut"><div><h3>' + NOMS[p] + '</h3><p class="petit doux">' +
+        (st === 'envoye' ? pluriel(nb, 'idée') + ' envoyée' + (nb > 1 ? 's' : '') : S.presence[p].connecte ? 'Téléphone connecté' : 'Téléphone non connecté') +
+        '</p></div>' + pastille(info.t.id, p) + '</div>';
+    }).join('') + '</div>';
+    h += '<div class="carte reveler"><p>' + (pret ? 'Vous avez envoyé tous les deux. On découvre ce que chacun a écrit ?' : 'Le bouton se débloque quand vous avez envoyé tous les deux.') + '</p>' +
+      '<button class="btn" data-a="reveler"' + (pret ? '' : ' disabled') + '>Révéler les idées</button></div>';
+    return h;
+  }
+
+  function vueCommun(info) {
+    var id = info.t.id, x = T(id) || { idees: null, regles: [] }, I = x.idees || { remi: [], celia: [] };
+    var lower = function (s) { return String(s).toLowerCase().replace(/\s+/g, ' ').trim(); };
+    var sources = {}, textes = {}; x.regles.forEach(function (r) { if (r.source) sources[r.source] = true; textes[lower(r.texte)] = true; });
+    var communes = {}; I.remi.forEach(function (a) { I.celia.forEach(function (b) { if (lower(a) === lower(b)) communes[lower(a)] = true; }); });
+    function colIdees(p) {
+      var L = I[p];
+      return '<div class="col"><h3>Idées de ' + NOMS[p] + ' <span class="compte">' + L.length + '</span></h3><div class="col-idees">' +
+        (L.length ? L.map(function (txt, i) {
+          var src = p + ':' + i, deja = sources[src] || textes[lower(txt)];
+          return '<div class="carte idee"><p>' + esc(txt) + '</p><div class="actions">' +
+            (communes[lower(txt)] ? '<span class="pastille ok">vous deux</span>' : '<span></span>') +
+            (deja ? '<span class="pastille ok">✓ ajoutée</span>' : '<button class="btn btn-clair" data-a="depuis" data-src="' + src + '">Ajouter aux règles</button>') +
+            '</div></div>';
+        }).join('') : '<div class="vide">Aucune idée.</div>') + '</div></div>';
+    }
+    var acc = acceptees(id).length;
+    var h = enTete(info, 'Ajoutez les idées qui vous plaisent aux règles communes, reformulez-les si besoin, puis cochez chacun « d’accord ». Une règle est acceptée quand les deux cases sont cochées.');
+    h += '<div class="commun">' + colIdees('remi') + '<div class="col col-centre"><h3>Nos règles communes <span class="compte">' + acc + ' / ' + x.regles.length + ' acceptées</span></h3><div class="regles">';
+    h += x.regles.length ? x.regles.map(function (r) {
+      var ok = r.ok.remi && r.ok.celia, ed = U.edition[r.id];
+      return '<div class="carte regle' + (ok ? ' acceptee' : '') + '">' +
+        (ed !== undefined
+          ? '<textarea id="ed-' + r.id + '" class="champ" rows="3" maxlength="500" data-ed="' + r.id + '"></textarea>' +
+            '<div class="ligne"><button class="btn" data-a="enregistrer" data-r="' + r.id + '">Enregistrer</button><button class="btn btn-clair" data-a="annuler-ed" data-r="' + r.id + '">Annuler</button>' +
+            '<span class="esp"></span><span class="petit doux">Modifier une règle décoche les deux accords.</span></div>'
+          : '<p class="texte">' + esc(r.texte) + '</p><div class="ligne">' +
+            PERS.map(function (p) {
+              return '<button class="accord' + (r.ok[p] ? ' on' : '') + '" data-a="cocher" data-r="' + r.id + '" data-p="' + p + '" aria-pressed="' + r.ok[p] + '"><span class="case">' + (r.ok[p] ? '✓' : '') + '</span>' + NOMS[p] + ' d’accord</button>';
+            }).join('') +
+            (ok ? '<span class="pastille ok">✓ acceptée</span>' : '') + '<span class="esp"></span>' +
+            '<button class="btn-lien" data-a="editer" data-r="' + r.id + '">Modifier</button><button class="btn-lien" data-a="supprimer" data-r="' + r.id + '">Supprimer</button></div>') +
+        '</div>';
+    }).join('') : '<div class="vide">Ajoutez une idée de Rémi ou de Célia, ou écrivez une règle ci-dessous.</div>';
+    h += '</div><div class="ajout"><label class="petit doux" for="nouvelle-regle">Écrire une règle commune</label>' +
+      '<textarea id="nouvelle-regle" class="champ" rows="2" maxlength="500" placeholder="Par exemple : on se fixe un budget cadeaux pour les anniversaires"></textarea>' +
+      '<button class="btn btn-clair" data-a="nouvelle">Ajouter la règle</button></div></div>' + colIdees('celia') + '</div>';
+    var suiv = C.themes[info.n];
+    h += '<div class="bas"><button class="btn btn-clair" data-a="accueil">← Tous les thèmes</button>' +
+      (suiv ? '<button class="btn" data-a="lancer" data-t="' + suiv.id + '">Thème suivant : ' + esc(suiv.titre) + ' →</button>'
+        : '<button class="btn" data-a="validation">Passer à la validation →</button>') + '</div>';
+    return h;
+  }
+
+  function vueValidation() {
+    var n = totalAcceptees(), v = S.validation || {}, last = derniere();
+    var h = '<div class="titre-vue"><div><p class="surtitre">Validation</p><h2>On relit, puis on valide chacun son tour</h2>' +
+      '<p>Seules les règles acceptées par vous deux entrent dans le contrat.' + (last ? ' La version en vigueur est la v' + last.n + ' : valider créera la v' + (last.n + 1) + ' s’il y a des changements.' : ' La validation crée la version 1, datée du jour.') + '</p></div></div>';
+    h += '<div class="recap">' + C.themes.map(function (t, i) {
+      var acc = acceptees(t.id), x = T(t.id), att = x ? x.regles.length - acc.length : 0;
+      return '<div class="carte article"><p class="surtitre">Article ' + (i + 1) + '</p><h3>' + esc(t.titre) + '</h3>' +
+        (acc.length ? '<ol>' + acc.map(function (r, j) { return '<li><b>' + (i + 1) + '.' + (j + 1) + '</b><span>' + esc(r.texte) + '</span></li>'; }).join('') + '</ol>'
+          : '<p class="rien">Rien n’est fixé pour l’instant.</p>') +
+        (att ? '<p class="attente">' + att + ' règle' + (att > 1 ? 's' : '') + ' en attente d’accord (non incluse' + (att > 1 ? 's' : '') + ')</p>' : '') + '</div>';
+    }).join('') +
+      '<div class="carte article"><p class="surtitre">Article ' + (C.themes.length + 1) + '</p><h3>' + esc(C.article9.titre) + '</h3><ol>' +
+      C.article9.regles.map(function (r, j) { return '<li><b>' + (C.themes.length + 1) + '.' + (j + 1) + '</b><span>' + esc(r) + '</span></li>'; }).join('') + '</ol></div></div>';
+    h += '<div class="signer">' + PERS.map(function (p) {
+      return '<div class="carte">' + (v[p]
+        ? '<span class="btn btn-vert" style="cursor:default;min-width:260px;min-height:56px;font-size:17px">✓ ' + NOMS[p] + ' a validé</span><span class="petit doux">à ' + NC.heure(v[p]) + '</span><button class="btn-lien" data-a="annuler-val" data-p="' + p + '">Annuler ma validation</button>'
+        : '<button class="btn" data-a="valider" data-p="' + p + '"' + (n && !U.occupe ? '' : ' disabled') + '>' + NOMS[p] + ' valide</button><span class="petit doux">' + (n ? 'Quand vous aurez validé tous les deux, le contrat est généré.' : 'Il faut au moins une règle acceptée.') + '</span>') +
+        '</div>';
+    }).join('') + '</div>';
+    return h;
+  }
+
+  function vueContrat() {
+    var v = derniere();
+    var h = '<div class="carte succes"><div class="icone">✓</div><h2>Notre contrat, version ' + v.n + '</h2>' +
+      '<p>Validé par Rémi et Célia le ' + NC.date(v.date) + '. Il reste modifiable : chaque changement validé par vous deux créera une nouvelle version.</p>' +
+      '<div class="boutons"><a class="btn" href="contrat.html" target="_blank" rel="noopener">Ouvrir le contrat et télécharger le PDF</a>' +
+      '<button class="btn btn-clair" data-a="accueil">Modifier une règle</button></div></div>';
+    h += '<div class="carte versions">' + S.versions.slice().reverse().map(function (x) {
+      return '<div><span><b>Version ' + x.n + '</b> · ' + NC.date(x.date) + '</span><span class="doux">' + resume(x) + '</span></div>';
+    }).join('') + '</div>';
+    return h;
+  }
+  function resume(x) {
+    if (x.n === 1) return 'Première version';
+    var c = x.changements || {}, out = [];
+    if (c.ajoutees) out.push(pluriel(c.ajoutees, 'règle') + ' ajoutée' + (c.ajoutees > 1 ? 's' : ''));
+    if (c.modifiees) out.push(c.modifiees + ' modifiée' + (c.modifiees > 1 ? 's' : ''));
+    if (c.retirees) out.push(c.retirees + ' retirée' + (c.retirees > 1 ? 's' : ''));
+    return out.join(', ');
+  }
+
+  /* ---------- événements ---------- */
+  function trouverRegle(id) { var t = T(S.session.theme); if (!t) return null; for (var i = 0; i < t.regles.length; i++) if (t.regles[i].id === id) return t.regles[i]; return null; }
+  function ajouterRegle(texte, source) {
+    texte = texte.replace(/\s+/g, ' ').trim(); if (!texte) return;
+    var th = S.session.theme, id = NC.uid().slice(0, 12);
+    return act('regle', { op: 'ajouter', theme: th, id: id, texte: texte, source: source || '' }, function () {
+      var t = S.themes[th]; if (t) t.regles.push({ id: id, texte: texte, ok: { remi: false, celia: false }, ordre: Date.now(), source: source || '' });
+    });
+  }
+
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'nouvelle-regle') U.nouvelle = e.target.value;
+    var ed = e.target.getAttribute && e.target.getAttribute('data-ed'); if (ed) U.edition[ed] = e.target.value;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.id === 'nouvelle-regle' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.querySelector('[data-a="nouvelle"]').click(); }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a]'); if (!b || b.disabled || !S) return;
+    var a = b.getAttribute('data-a'), th = S.session.theme, rid = b.getAttribute('data-r');
+    if (a === 'accueil') act('regle', { op: 'accueil' }, function () { S.session.etape = 'accueil'; S.session.theme = null; });
+    else if (a === 'validation') act('regle', { op: 'validation' }, function () { S.session.etape = 'validation'; S.session.theme = null; });
+    else if (a === 'lancer') {
+      var t = b.getAttribute('data-t'); U.edition = {}; U.nouvelle = '';
+      act('regle', { op: 'lancer', theme: t }, function () { S.session.theme = t; S.session.etape = S.session.revele[t] ? 'commun' : 'idees'; }).then(function () { window.scrollTo(0, 0); });
+    } else if (a === 'reveler') act('regle', { op: 'reveler', theme: th });
+    else if (a === 'depuis') {
+      var src = b.getAttribute('data-src').split(':'), x = T(th);
+      ajouterRegle(x.idees[src[0]][+src[1]], src.join(':'));
+    } else if (a === 'nouvelle') {
+      var v = U.nouvelle; U.nouvelle = ''; var c = document.getElementById('nouvelle-regle'); if (c) c.value = '';
+      ajouterRegle(v);
+    } else if (a === 'cocher') {
+      var p = b.getAttribute('data-p'), r = trouverRegle(rid); if (!r) return;
+      var val = !r.ok[p];
+      act('regle', { op: 'cocher', theme: th, id: rid, qui: p, valeur: val }, function () { r.ok[p] = val; S.validation = {}; });
+    } else if (a === 'editer') { var r2 = trouverRegle(rid); if (r2) { U.edition[rid] = r2.texte; rendu(); var z = document.getElementById('ed-' + rid); if (z) z.focus(); } }
+    else if (a === 'annuler-ed') { delete U.edition[rid]; rendu(); }
+    else if (a === 'enregistrer') {
+      var txt = (U.edition[rid] || '').replace(/\s+/g, ' ').trim(), r3 = trouverRegle(rid); if (!txt || !r3) return;
+      delete U.edition[rid];
+      act('regle', { op: 'modifier', theme: th, id: rid, texte: txt }, function () { if (txt !== r3.texte) { r3.texte = txt; r3.ok = { remi: false, celia: false }; } });
+    } else if (a === 'supprimer') {
+      var r4 = trouverRegle(rid); if (!r4 || !confirm('Supprimer cette règle ?\n\n« ' + r4.texte + ' »')) return;
+      act('regle', { op: 'supprimer', theme: th, id: rid }, function () { var t2 = T(th); t2.regles = t2.regles.filter(function (z) { return z.id !== rid; }); });
+    } else if (a === 'valider') {
+      var p2 = b.getAttribute('data-p');
+      var titres = C.themes.map(function (t) { return { id: t.id, titre: t.titre }; });
+      U.occupe = true;
+      act('valider', { op: 'valider', qui: p2, titres: titres }, function () { S.validation = Object.assign({}, S.validation); S.validation[p2] = Date.now(); }).then(function (r) {
+        U.occupe = false; rendu();
+        if (r && r.ok && r.nouvelleVersion) NC.toast('Contrat version ' + r.nouvelleVersion + ' généré ✓');
+        if (r && r.ok && r.inchange) NC.toast('Rien n’a changé depuis la dernière version : pas de nouvelle version.');
+      });
+    } else if (a === 'annuler-val') {
+      var p3 = b.getAttribute('data-p');
+      act('valider', { op: 'annuler', qui: p3 }, function () { S.validation = Object.assign({}, S.validation); S.validation[p3] = null; });
+    }
+  });
+  document.getElementById('raz').addEventListener('click', function () {
+    var rep = prompt('Tout effacer (idées, règles, versions du contrat) ?\nTape REMISE A ZERO pour confirmer.');
+    if (rep === null) return;
+    if (rep.trim().toUpperCase() !== 'REMISE A ZERO') { NC.toast('Remise à zéro annulée.'); return; }
+    U = { edition: {}, nouvelle: '', occupe: false };
+    act('valider', { op: 'raz', confirmation: 'REMISE A ZERO' }).then(function (r) { if (r && r.ok) NC.toast('Tout est remis à zéro.'); });
+  });
+
+  NC.suivre(appliquer, NC.bandeauReseau);
+})();
+</script>
+</body>
+</html>

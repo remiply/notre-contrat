@@ -1,0 +1,85 @@
+/* Notre contrat — styles communs (écran commun, téléphone, contrat) */
+:root {
+  --papier: #fbf8f4;
+  --encre: #2a2422;
+  --doux: #574c46;
+  --accent: #a4473b;
+  --accent-fond: #f6e9e5;
+  --vert: #2f6b4f;
+  --vert-fond: #e3efe8;
+  --bord: #e6ddd5;
+  --blanc: #ffffff;
+  --rayon: 14px;
+  --ombre: 0 1px 2px rgba(42, 36, 34, .04), 0 6px 20px rgba(42, 36, 34, .05);
+  --serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--papier); color: var(--encre);
+  font-family: var(--sans); font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .serif { font-family: var(--serif); font-weight: 600; line-height: 1.25; margin: 0; letter-spacing: -.005em; }
+p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); }
+.doux { color: var(--doux); }
+.petit { font-size: 14px; }
+.cache { display: none !important; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 20px; border-radius: 12px;
+  border: 1.5px solid var(--accent); background: var(--accent); color: #fff;
+  font-weight: 500; font-size: 15px; cursor: pointer; text-decoration: none;
+  transition: background .15s, border-color .15s, opacity .15s, transform .05s;
+}
+.btn:hover { background: #8f3c31; border-color: #8f3c31; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .4; cursor: not-allowed; transform: none; }
+.btn:disabled:hover { background: var(--accent); border-color: var(--accent); }
+.btn-clair { background: var(--blanc); color: var(--accent); border-color: var(--bord); }
+.btn-clair:hover { background: var(--accent-fond); border-color: var(--accent); }
+.btn-clair:disabled:hover { background: var(--blanc); border-color: var(--bord); }
+.btn-vert { background: var(--vert); border-color: var(--vert); }
+.btn-vert:hover { background: #26583f; border-color: #26583f; }
+.btn-lien { background: none; border: 0; color: var(--doux); padding: 10px 8px; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+.btn-lien:hover { background: none; color: var(--accent); }
+.btn-large { width: 100%; min-height: 52px; font-size: 16px; }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Cartes & pastilles ---------- */
+.carte { background: var(--blanc); border: 1px solid var(--bord); border-radius: var(--rayon); box-shadow: var(--ombre); }
+.pastille {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; background: #f2ece6; color: var(--doux); white-space: nowrap;
+}
+.pastille.ok { background: var(--vert-fond); color: var(--vert); }
+.pastille.encours { background: var(--accent-fond); color: var(--accent); }
+.pastille .point { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pastille.encours .point { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+.surtitre { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+
+/* ---------- Champs ---------- */
+.champ {
+  width: 100%; border: 1.5px solid var(--bord); border-radius: 12px; background: var(--blanc);
+  padding: 12px 14px; min-height: 48px; resize: vertical; line-height: 1.45;
+}
+.champ:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-fond); }
+
+/* ---------- Bandeau d'état réseau ---------- */
+.reseau {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
+  background: var(--encre); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+}
+.toast {
+  position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 60;
+  background: var(--encre); color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 14.5px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .18); max-width: calc(100% - 32px);
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
